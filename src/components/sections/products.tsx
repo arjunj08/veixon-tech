@@ -9,8 +9,8 @@ import { products, type Product } from "@/lib/site-data";
 
 const toneClasses: Record<Product["badgeTone"], string> = {
   cyan: "border-cyan-400/40 bg-cyan-400/10 text-cyan-200",
+  indigo: "border-indigo-400/40 bg-indigo-400/10 text-indigo-200",
   purple: "border-purple-400/40 bg-purple-400/10 text-purple-200",
-  amber: "border-amber-400/40 bg-amber-400/10 text-amber-200",
 };
 
 function TiltCard({ product }: { product: Product }) {

@@ -7,7 +7,6 @@ import { services } from "@/lib/site-data";
 export function Services() {
   return (
     <section id="services" className="relative py-28 sm:py-36">
-      <div className="pointer-events-none absolute inset-0 bg-grid mask-radial-faded opacity-60" />
       <div className="relative mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="What we do"

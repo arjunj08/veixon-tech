@@ -1,4 +1,5 @@
 import { navLinks, contact } from "@/lib/site-data";
+import { AnimatedLogo } from "@/components/ui/animated-logo";
 
 export function Footer() {
   return (
@@ -6,14 +7,7 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-6 py-14">
         <div className="flex flex-col justify-between gap-10 md:flex-row">
           <div className="max-w-sm">
-            <div className="flex items-center gap-2">
-              <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-cyan-400 to-purple-500 font-bold text-black">
-                V
-              </span>
-              <span className="font-[family-name:var(--font-heading)] text-lg font-bold text-white">
-                Veixon
-              </span>
-            </div>
+            <AnimatedLogo />
             <p className="mt-4 text-sm leading-relaxed text-white/50">
               Cutting-edge products and services to transform your business and
               drive sustainable growth through innovation and technology.

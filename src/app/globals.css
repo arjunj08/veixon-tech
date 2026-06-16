@@ -136,7 +136,9 @@
 
 @layer utilities {
   .text-gradient {
-    @apply bg-gradient-to-r from-cyan-400 via-sky-400 to-purple-500 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-500 bg-clip-text text-transparent;
+    background-size: 220% auto;
+    animation: text-shimmer 7s linear infinite;
   }
   .glass {
     background: color-mix(in oklab, white 5%, transparent);
@@ -164,6 +166,10 @@
     -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
     mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
   }
+}
+
+@keyframes text-shimmer {
+  to { background-position: 220% center; }
 }
 
 @keyframes aurora-pan {

@@ -32,7 +32,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative overflow-hidden py-28 sm:py-36">
-      <BackgroundBeams className="opacity-70" />
+      <BackgroundBeams className="opacity-40" />
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="Get in touch"

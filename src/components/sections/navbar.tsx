@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { navLinks } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
+import { AnimatedLogo } from "@/components/ui/animated-logo";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -32,13 +33,8 @@ export function Navbar() {
             : "border border-transparent"
         )}
       >
-        <a href="#hero" className="flex items-center gap-2">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-cyan-400 to-purple-500 font-bold text-black shadow-[0_0_20px_-4px_rgba(34,211,238,0.7)]">
-            V
-          </span>
-          <span className="font-[family-name:var(--font-heading)] text-lg font-bold tracking-tight text-white">
-            Veixon
-          </span>
+        <a href="#hero" className="flex items-center">
+          <AnimatedLogo />
         </a>
 
         <ul className="hidden items-center gap-8 md:flex">

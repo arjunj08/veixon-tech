@@ -11,7 +11,7 @@ import {
 export type Product = {
   name: string;
   badge: string;
-  badgeTone: "cyan" | "purple" | "amber";
+  badgeTone: "cyan" | "indigo" | "purple";
   description: string;
   beamColor: string;
 };
@@ -28,18 +28,18 @@ export const products: Product[] = [
   {
     name: "VEIXON CO-FOUNDER",
     badge: "Development",
-    badgeTone: "purple",
+    badgeTone: "indigo",
     description:
       "Your AI co-founder platform to build and scale ventures — ideation, execution, and growth, always on.",
-    beamColor: "#a855f7",
+    beamColor: "#6366f1",
   },
   {
     name: "DAYZERO FOUNDARY",
     badge: "Launching Soon",
-    badgeTone: "amber",
+    badgeTone: "purple",
     description:
       "A launchpad to turn ideas into products from day zero — go from concept to shipped, fast.",
-    beamColor: "#38bdf8",
+    beamColor: "#a855f7",
   },
 ];
 
