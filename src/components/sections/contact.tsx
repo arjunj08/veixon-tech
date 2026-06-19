@@ -2,11 +2,10 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Phone, Mail, MapPin, Send, CheckCircle2 } from "lucide-react";
-import { BackgroundBeams } from "@/components/ui/background-beams";
+import { Phone, Mail, MapPin, CheckCircle2 } from "lucide-react";
 import { Reveal, SectionHeading } from "@/components/reveal";
 import { contact } from "@/lib/site-data";
-import { AnimatedCTAButton } from "@/components/ui/animated-cta-button";
+import { CTAButton } from "@/components/ui/cta-button";
 
 const infoItems = [
   { icon: Phone, label: "Phone", value: contact.phone, href: `tel:${contact.phone}` },
@@ -21,44 +20,45 @@ export function Contact() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name || !form.email || !form.message) return;
-    // Open the user's mail client pre-filled — a real, working handoff.
     const subject = encodeURIComponent(`New enquiry from ${form.name}`);
-    const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
-    window.open(`mailto:${contact.email}?subject=${subject}&body=${body}`, "_blank");
+    const body = encodeURIComponent(
+      `${form.message}\n\n— ${form.name} (${form.email})`
+    );
+    window.open(
+      `mailto:${contact.email}?subject=${subject}&body=${body}`,
+      "_blank"
+    );
     setSent(true);
     setTimeout(() => setSent(false), 5000);
     setForm({ name: "", email: "", message: "" });
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden py-28 sm:py-36">
-      <BackgroundBeams className="opacity-40" />
-      <div className="relative z-10 mx-auto max-w-6xl px-6">
+    <section id="contact" className="relative py-32">
+      <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
-          eyebrow="Get in touch"
-          title={
-            <>
-              Let&apos;s build something <span className="text-gradient">remarkable</span>
-            </>
-          }
-          subtitle="Tell us about your project — we usually reply within one business day."
+          eyebrow="Contact"
+          title="Let's build something."
+          intro="Let's build something. Tell us what you have in mind."
         />
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
           <Reveal>
-            <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-3">
               {infoItems.map((item) => {
                 const Icon = item.icon;
                 const inner = (
-                  <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-md transition-colors hover:border-cyan-400/30">
-                    <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-cyan-500/20 to-purple-500/20 text-cyan-300">
-                      <Icon className="h-5 w-5" />
+                  <div className="flex items-center gap-4 rounded-xl border border-border bg-card p-5 transition-colors duration-500 hover:border-white/15">
+                    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-border text-muted-foreground">
+                      <Icon className="h-5 w-5" strokeWidth={1.5} />
                     </div>
                     <div>
-                      <p className="text-xs uppercase tracking-wider text-white/40">
+                      <p className="text-xs uppercase tracking-wider text-muted-foreground">
                         {item.label}
                       </p>
-                      <p className="text-sm font-medium text-white">{item.value}</p>
+                      <p className="text-sm font-medium text-foreground">
+                        {item.value}
+                      </p>
                     </div>
                   </div>
                 );
@@ -76,7 +76,7 @@ export function Contact() {
           <Reveal delayIndex={1}>
             <form
               onSubmit={handleSubmit}
-              className="relative flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl sm:p-8"
+              className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-7 sm:p-8"
             >
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field
@@ -95,34 +95,36 @@ export function Contact() {
                 />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs uppercase tracking-wider text-white/50">
+                <label className="text-xs uppercase tracking-wider text-muted-foreground">
                   Message
                 </label>
                 <textarea
                   required
                   rows={4}
                   value={form.message}
-                  onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+                  onChange={(e) =>
+                    setForm((f) => ({ ...f, message: e.target.value }))
+                  }
                   placeholder="Tell us what you're building…"
-                  className="resize-none rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-cyan-400/50 focus:outline-none focus:ring-1 focus:ring-cyan-400/40"
+                  className="resize-none rounded-lg border border-input bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors focus:border-accent/60 focus:outline-none"
                 />
               </div>
 
-              <AnimatedCTAButton type="submit" className="mt-2 w-full sm:w-auto">
-                <Send className="h-4 w-4" />
+              <CTAButton type="submit" className="mt-1 w-full sm:w-auto">
                 Send message
-              </AnimatedCTAButton>
+              </CTAButton>
 
               <AnimatePresence>
                 {sent && (
                   <motion.div
-                    initial={{ opacity: 0, y: 8 }}
+                    initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className="flex items-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200"
+                    className="flex items-center gap-2 rounded-lg border border-accent/30 bg-accent/10 px-4 py-3 text-sm text-foreground"
                   >
-                    <CheckCircle2 className="h-4 w-4" />
-                    Thanks! Your mail client should be opening — we&apos;ll be in touch.
+                    <CheckCircle2 className="h-4 w-4 text-accent" />
+                    Thanks — your mail client should be opening. We&apos;ll be in
+                    touch.
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -149,14 +151,16 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-xs uppercase tracking-wider text-white/50">{label}</label>
+      <label className="text-xs uppercase tracking-wider text-muted-foreground">
+        {label}
+      </label>
       <input
         required
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-cyan-400/50 focus:outline-none focus:ring-1 focus:ring-cyan-400/40"
+        className="rounded-lg border border-input bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors focus:border-accent/60 focus:outline-none"
       />
     </div>
   );

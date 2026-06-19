@@ -11,35 +11,26 @@ import {
 export type Product = {
   name: string;
   badge: string;
-  badgeTone: "cyan" | "indigo" | "purple";
   description: string;
-  beamColor: string;
+  featured?: boolean;
 };
 
 export const products: Product[] = [
   {
     name: "VEIXON DECISIONS",
     badge: "Upcoming Product",
-    badgeTone: "cyan",
-    description:
-      "An AI-powered business intelligence platform built for SMBs — turn scattered data into clear, confident decisions.",
-    beamColor: "#22d3ee",
+    description: "AI business intelligence for SMBs.",
   },
   {
     name: "VEIXON CO-FOUNDER",
     badge: "Development",
-    badgeTone: "indigo",
-    description:
-      "Your AI co-founder platform to build and scale ventures — ideation, execution, and growth, always on.",
-    beamColor: "#6366f1",
+    description: "AI co-founder to build and scale ventures.",
+    featured: true,
   },
   {
     name: "DAYZERO FOUNDARY",
     badge: "Launching Soon",
-    badgeTone: "purple",
-    description:
-      "A launchpad to turn ideas into products from day zero — go from concept to shipped, fast.",
-    beamColor: "#a855f7",
+    description: "Launchpad to turn ideas into products from day zero.",
   },
 ];
 
@@ -53,19 +44,19 @@ export const services: Service[] = [
   {
     title: "Custom Development",
     description:
-      "Tailored software engineered around your business — scalable, secure, and built to last.",
+      "Tailored software engineered around your business — scalable, secure, built to last.",
     icon: Code2,
   },
   {
     title: "UI/UX Design",
     description:
-      "Human-centered interfaces that feel effortless and convert, from research to pixel-perfect delivery.",
+      "Human-centered interfaces that feel effortless, from research to pixel-perfect delivery.",
     icon: Palette,
   },
   {
     title: "Performance Optimization",
     description:
-      "Make it fast everywhere — profiling, tuning, and core-web-vitals wins that users feel.",
+      "Make it fast everywhere — profiling, tuning, and core-web-vitals wins users feel.",
     icon: Gauge,
   },
   {
@@ -77,7 +68,7 @@ export const services: Service[] = [
   {
     title: "Team Augmentation",
     description:
-      "Plug elite engineers and designers into your team to ship faster without the hiring overhead.",
+      "Plug elite engineers and designers into your team to ship faster, without the hiring overhead.",
     icon: Users,
   },
   {
@@ -92,18 +83,69 @@ export type TeamMember = {
   name: string;
   role: string;
   image: string;
+  linkedin?: string;
+  email?: string;
 };
 
+export const founders: TeamMember[] = [
+  {
+    name: "Abhinav Rishi",
+    role: "Founder, CEO",
+    image: "/team/Abhinav.png",
+    linkedin: "https://www.linkedin.com/in/abhinavrishisaka/",
+    email: "abhinavrishisaka@gmail.com",
+  },
+  {
+    name: "V S Sai Siddardh",
+    role: "Co-founder, Director",
+    image: "/team/siddardha.png",
+    linkedin: "https://www.linkedin.com/in/sai-siddhardh-vanguri-271a183ab/",
+  },
+  {
+    name: "Shlok Karn",
+    role: "Co-founder, CTO",
+    image: "/team/shlok.jpeg",
+    linkedin: "https://www.linkedin.com/in/shlok-karn-809993360/",
+  },
+];
+
 export const team: TeamMember[] = [
-  { name: "Abhinav Rishi", role: "Founder / CEO", image: "/team/Abhinav.png" },
-  { name: "V S Sai Siddardh", role: "Co-founder / Director", image: "/team/siddardha.png" },
-  { name: "Shlok Karn", role: "Co-founder / CTO", image: "/team/shlok.jpeg" },
-  { name: "Suhas", role: "Team", image: "/team/suhas.png" },
-  { name: "C. Taran Teja", role: "Team", image: "/team/taran.jpeg" },
-  { name: "Shabnam Nisha", role: "Team", image: "/team/Shabnam.jpeg" },
-  { name: "Sreeshith", role: "Team", image: "/team/sreeshith.png" },
-  { name: "Shivani", role: "Team", image: "/team/shivani.jpeg" },
-  { name: "Arjun J", role: "Team", image: "/team/ARJUN.png" },
+  {
+    name: "Suhas",
+    role: "Team",
+    image: "/team/suhas.png",
+    linkedin: "https://www.linkedin.com/in/bhagavathula-venkata-suhas-2b5129333/",
+  },
+  {
+    name: "Shabnam Nisha",
+    role: "Team",
+    image: "/team/Shabnam.jpeg",
+    linkedin: "https://www.linkedin.com/in/shabnam-nisha-76259a241/",
+  },
+  {
+    name: "Sreeshith",
+    role: "Team",
+    image: "/team/sreeshith.png",
+    linkedin: "https://www.linkedin.com/in/sreeshith-t-780235326/",
+  },
+  {
+    name: "C. Taran Teja",
+    role: "Team",
+    image: "/team/taran.jpeg",
+    linkedin: "https://www.linkedin.com/in/taranteja-chandragiri-5155ba335/",
+  },
+  {
+    name: "Shivani",
+    role: "Team",
+    image: "/team/shivani.jpeg",
+    linkedin: "https://www.linkedin.com/in/shivani-mamidala-47996632a/",
+  },
+  {
+    name: "Arjun J",
+    role: "Team",
+    image: "/team/ARJUN.png",
+    linkedin: "https://www.linkedin.com/in/arjunj08/",
+  },
   { name: "Navya", role: "Team", image: "/team/NAVYA.jpeg" },
 ];
 
@@ -111,11 +153,13 @@ export const contact = {
   phone: "9618587055",
   email: "abhinavrishisaka@gmail.com",
   location: "Hyderabad, Telangana, India",
+  companyLinkedin: "https://www.linkedin.com/company/veixon-tech/",
 };
 
 export const navLinks = [
   { label: "Products", href: "#products" },
   { label: "Services", href: "#services" },
+  { label: "Founders", href: "#founders" },
   { label: "Team", href: "#team" },
   { label: "Contact", href: "#contact" },
 ];

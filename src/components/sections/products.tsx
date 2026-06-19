@@ -1,99 +1,87 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
 import { BorderBeam } from "@/components/border-beam";
+import { TiltCard } from "@/components/ui/tilt-card";
 import { products, type Product } from "@/lib/site-data";
 
-const toneClasses: Record<Product["badgeTone"], string> = {
-  cyan: "border-cyan-400/40 bg-cyan-400/10 text-cyan-200",
-  indigo: "border-indigo-400/40 bg-indigo-400/10 text-indigo-200",
-  purple: "border-purple-400/40 bg-purple-400/10 text-purple-200",
-};
+const EASE = [0.16, 1, 0.3, 1] as const;
 
-function TiltCard({ product }: { product: Product }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [8, -8]), {
-    stiffness: 180,
-    damping: 18,
-  });
-  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-8, 8]), {
-    stiffness: 180,
-    damping: 18,
-  });
-
-  const onMove = (e: React.MouseEvent) => {
-    const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    x.set((e.clientX - rect.left) / rect.width - 0.5);
-    y.set((e.clientY - rect.top) / rect.height - 0.5);
-  };
-  const onLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
+function ProductCard({ product, index }: { product: Product; index: number }) {
   return (
     <motion.div
-      ref={ref}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
-      style={{ rotateX, rotateY, transformPerspective: 900 }}
-      className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-7 backdrop-blur-md transition-colors hover:border-white/20"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.7, delay: index * 0.08, ease: EASE }}
+      className="mx-auto w-full max-w-xs"
     >
-      <BorderBeam
-        duration={8}
-        lightWidth={260}
-        lightColor={product.beamColor}
-        borderWidth={1.5}
-      />
-      <div className="relative z-10" style={{ transform: "translateZ(40px)" }}>
-        <span
-          className={`inline-flex items-center rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-wider ${toneClasses[product.badgeTone]}`}
+      <TiltCard max={9} lift={6} className="group">
+        <div
+          className={
+            product.featured
+              ? "relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-accent/30 bg-card px-4 py-6 transition-[border-color,box-shadow] duration-500 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] group-hover:border-accent/60 group-hover:shadow-[0_20px_55px_-26px_rgba(59,110,245,0.55)]"
+              : "relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-border bg-card px-4 py-6 transition-[border-color,box-shadow] duration-500 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] group-hover:border-white/15 group-hover:shadow-[0_18px_44px_-28px_rgba(0,0,0,0.85)]"
+          }
         >
-          {product.badge}
-        </span>
-        <h3 className="mt-5 font-[family-name:var(--font-heading)] text-xl font-bold tracking-tight text-white sm:text-2xl">
-          {product.name}
-        </h3>
-        <p className="mt-3 text-sm leading-relaxed text-white/60">
-          {product.description}
-        </p>
-      </div>
-      <div
-        className="relative z-10 mt-8 flex items-center gap-1.5 text-sm font-medium text-cyan-300"
-        style={{ transform: "translateZ(40px)" }}
-      >
-        Learn more
-        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-      </div>
+          {product.featured && (
+            <BorderBeam
+              duration={9}
+              lightWidth={180}
+              lightColor="#3B6EF5"
+              borderWidth={1.5}
+            />
+          )}
+          <div className="relative z-10" style={{ transform: "translateZ(40px)" }}>
+            <span
+              className={
+                product.featured
+                  ? "inline-flex items-center rounded-full border border-accent/40 bg-accent/10 px-2 py-0.5 text-[9px] font-medium uppercase tracking-wider text-accent"
+                  : "inline-flex items-center rounded-full border border-border px-2 py-0.5 text-[9px] font-medium uppercase tracking-wider text-muted-foreground"
+              }
+            >
+              {product.badge}
+            </span>
+            <h3 className="mt-3 text-sm font-semibold tracking-tight text-foreground">
+              {product.name}
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+              {product.description}
+            </p>
+          </div>
+          <div className="relative z-10 mt-5 inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground transition-colors duration-300 group-hover:text-foreground">
+            Learn more
+            <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </div>
+        </div>
+      </TiltCard>
     </motion.div>
   );
 }
 
 export function Products() {
   return (
-    <section id="products" className="relative -mt-20 sm:-mt-10">
+    <section id="products" className="relative">
       <ContainerScroll
         titleComponent={
-          <div className="mb-4">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-cyan-300/90">
-              Our Products
+          <div className="mx-auto mb-4 max-w-2xl">
+            <span className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+              Products
             </span>
-            <h2 className="mt-5 font-[family-name:var(--font-heading)] text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">
-              Built to <span className="text-gradient">redefine</span> what&apos;s next
+            <h2 className="text-display mt-4 text-foreground">
+              Three products. One mission.
             </h2>
+            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
+              Turning ambition into shipped software.
+            </p>
           </div>
         }
       >
-        <div className="grid h-full grid-cols-1 gap-5 md:grid-cols-3">
-          {products.map((p) => (
-            <TiltCard key={p.name} product={p} />
+        <div className="grid h-full grid-cols-1 items-center gap-4 md:grid-cols-3">
+          {products.map((p, i) => (
+            <ProductCard key={p.name} product={p} index={i} />
           ))}
         </div>
       </ContainerScroll>

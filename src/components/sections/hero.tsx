@@ -2,40 +2,22 @@
 
 import dynamic from "next/dynamic";
 import { motion, type Variants } from "framer-motion";
-import { ArrowRight, Rocket } from "lucide-react";
-import { AnimatedCTAButton } from "@/components/ui/animated-cta-button";
+import { CTAButton } from "@/components/ui/cta-button";
 
-// Lazy-load the WebGL shader background: client-only, no SSR, with fallback.
-const ShaderBackground = dynamic(
-  () =>
-    import("@/components/animated-shader-hero").then((m) => m.ShaderBackground),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_#1e1b4b_0%,_#0a0a12_55%,_#000_100%)]" />
-    ),
-  }
-);
+// Lazy-load the ambient particle field: client-only, with a quiet fallback.
+const ParticleField = dynamic(() => import("@/components/ui/particle-field"), {
+  ssr: false,
+  loading: () => <div className="absolute inset-0 bg-background" />,
+});
 
-const line1 = ["Innovate."];
-const line2 = ["Transform."];
+const EASE = [0.16, 1, 0.3, 1] as const;
 
-const wordVariants: Variants = {
-  hidden: { opacity: 0, y: "0.5em", rotateX: -40 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    rotateX: 0,
-    transition: { duration: 0.7, delay: 0.15 + i * 0.18, ease: [0.22, 1, 0.36, 1] },
-  }),
-};
-
-const fade: Variants = {
+const rise: Variants = {
   hidden: { opacity: 0, y: 24 },
   visible: (d: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, delay: d, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.8, delay: d, ease: EASE },
   }),
 };
 
@@ -43,107 +25,60 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden"
+      className="relative flex min-h-screen w-full items-center justify-center overflow-hidden"
     >
-      {/* WebGL shader (lazy, client-only) */}
-      <ShaderBackground />
+      <ParticleField />
+      {/* gentle bottom fade into the page */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
 
-      {/* readability + vignette overlays */}
-      <div className="pointer-events-none absolute inset-0 bg-black/30" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(0,0,0,0.7)_100%)]" />
-
-      <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-6 text-center">
+      <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-6 text-center">
         <motion.span
           custom={0}
-          variants={fade}
+          variants={rise}
           initial="hidden"
           animate="visible"
-          className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-cyan-200/90 backdrop-blur-md"
+          className="mb-7 inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 text-xs font-medium text-muted-foreground"
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_2px_rgba(34,211,238,0.8)]" />
-          Veixon · Innovation &amp; Technology
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+          Innovate. Transform.
         </motion.span>
 
-        <h1
-          className="font-[family-name:var(--font-heading)] text-6xl font-bold leading-[0.95] tracking-tight text-white sm:text-7xl md:text-8xl"
-          style={{ perspective: "800px" }}
-        >
-          <span className="block overflow-hidden pb-1">
-            {line1.map((w, i) => (
-              <motion.span
-                key={w}
-                custom={i}
-                variants={wordVariants}
-                initial="hidden"
-                animate="visible"
-                className="inline-block text-white"
-              >
-                {w}
-              </motion.span>
-            ))}
-          </span>
-          <span className="block overflow-hidden pb-1">
-            {line2.map((w, i) => (
-              <motion.span
-                key={w}
-                custom={i + line1.length}
-                variants={wordVariants}
-                initial="hidden"
-                animate="visible"
-                className="inline-block text-gradient"
-              >
-                {w}
-              </motion.span>
-            ))}
-          </span>
-        </h1>
-
-        <motion.p
-          custom={0.95}
-          variants={fade}
+        <motion.h1
+          custom={0.12}
+          variants={rise}
           initial="hidden"
           animate="visible"
-          className="mt-7 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg md:text-xl"
+          className="text-hero text-foreground"
         >
-          We deliver cutting-edge products and services to transform your
-          business and drive sustainable growth through innovation and
-          technology.
+          Build what&apos;s next.
+        </motion.h1>
+
+        <motion.p
+          custom={0.26}
+          variants={rise}
+          initial="hidden"
+          animate="visible"
+          className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
+        >
+          Veixon designs and ships intelligent products that move businesses
+          forward — from first idea to launch.
         </motion.p>
 
         <motion.div
-          custom={1.2}
-          variants={fade}
+          custom={0.4}
+          variants={rise}
           initial="hidden"
           animate="visible"
-          className="mt-10 flex flex-col items-center gap-4 sm:flex-row"
+          className="mt-9 flex flex-col items-center gap-3 sm:flex-row"
         >
-          <AnimatedCTAButton variant="primary" asChildHref="#products">
-            <Rocket className="h-4 w-4" />
+          <CTAButton variant="primary" href="#products">
             Launching Soon
-          </AnimatedCTAButton>
-          <AnimatedCTAButton variant="secondary" asChildHref="#services">
+          </CTAButton>
+          <CTAButton variant="ghost" href="#services">
             Explore Services
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </AnimatedCTAButton>
+          </CTAButton>
         </motion.div>
       </div>
-
-      {/* scroll cue */}
-      <motion.div
-        custom={1.6}
-        variants={fade}
-        initial="hidden"
-        animate="visible"
-        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2"
-      >
-        <div className="flex h-9 w-5 items-start justify-center rounded-full border border-white/20 p-1">
-          <motion.span
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-            className="h-1.5 w-1.5 rounded-full bg-cyan-300"
-          />
-        </div>
-      </motion.div>
     </section>
   );
 }

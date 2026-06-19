@@ -1,30 +1,34 @@
 import { navLinks, contact } from "@/lib/site-data";
-import { AnimatedLogo } from "@/components/ui/animated-logo";
+import { Logo } from "@/components/ui/logo";
+import { SocialIcons } from "@/components/ui/social-icons";
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-white/10 bg-black/40">
-      <div className="mx-auto max-w-6xl px-6 py-14">
-        <div className="flex flex-col justify-between gap-10 md:flex-row">
+    <footer className="relative border-t border-border">
+      <div className="mx-auto max-w-6xl px-6 py-16">
+        <div className="flex flex-col justify-between gap-12 md:flex-row">
           <div className="max-w-sm">
-            <AnimatedLogo />
-            <p className="mt-4 text-sm leading-relaxed text-white/50">
-              Cutting-edge products and services to transform your business and
-              drive sustainable growth through innovation and technology.
+            <Logo />
+            <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+              Intelligent products that move businesses forward — from first
+              idea to launch.
             </p>
+            <div className="mt-6">
+              <SocialIcons />
+            </div>
           </div>
 
-          <div className="flex flex-col gap-10 sm:flex-row sm:gap-16">
+          <div className="flex flex-col gap-12 sm:flex-row sm:gap-20">
             <div>
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-white/40">
+              <h4 className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 Navigate
               </h4>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-4 space-y-3">
                 {navLinks.map((l) => (
                   <li key={l.href}>
                     <a
                       href={l.href}
-                      className="text-sm text-white/70 transition-colors hover:text-cyan-300"
+                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                     >
                       {l.label}
                     </a>
@@ -33,29 +37,32 @@ export function Footer() {
               </ul>
             </div>
             <div>
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-white/40">
+              <h4 className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 Contact
               </h4>
-              <ul className="mt-4 space-y-2.5 text-sm text-white/70">
+              <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
                 <li>
-                  <a href={`tel:${contact.phone}`} className="hover:text-cyan-300">
+                  <a href={`tel:${contact.phone}`} className="hover:text-foreground">
                     {contact.phone}
                   </a>
                 </li>
                 <li>
-                  <a href={`mailto:${contact.email}`} className="hover:text-cyan-300">
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="hover:text-foreground"
+                  >
                     {contact.email}
                   </a>
                 </li>
-                <li className="text-white/50">{contact.location}</li>
+                <li>{contact.location}</li>
               </ul>
             </div>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
           <p>© {new Date().getFullYear()} Veixon. All rights reserved.</p>
-          <p>Innovate. Transform.</p>
+          <p>Build what&apos;s next.</p>
         </div>
       </div>
     </footer>

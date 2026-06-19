@@ -1,32 +1,22 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Veixon — Innovate. Transform.",
+  title: "Veixon — Build what's next.",
   description:
-    "We deliver cutting-edge products and services to transform your business and drive sustainable growth through innovation and technology.",
+    "Veixon designs and ships intelligent products that move businesses forward — from first idea to launch.",
   metadataBase: new URL("https://www.veixon.com"),
   openGraph: {
-    title: "Veixon — Innovate. Transform.",
+    title: "Veixon — Build what's next.",
     description:
-      "Cutting-edge products and services to transform your business and drive sustainable growth.",
+      "Veixon designs and ships intelligent products that move businesses forward.",
     type: "website",
   },
 };
@@ -37,11 +27,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`dark ${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+    <html lang="en" className={`dark ${inter.variable} h-full`}>
+      <body className="min-h-full bg-background font-sans text-foreground">
         {children}
       </body>
     </html>

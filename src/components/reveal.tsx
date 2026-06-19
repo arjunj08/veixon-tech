@@ -3,12 +3,14 @@
 import React from "react";
 import { motion, type Variants } from "framer-motion";
 
+const EASE = [0.16, 1, 0.3, 1] as const;
+
 const variants: Variants = {
-  hidden: { opacity: 0, y: 28 },
+  hidden: { opacity: 0, y: 24 },
   visible: (i: number = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, delay: i * 0.08, ease: [0.21, 0.47, 0.32, 0.98] },
+    transition: { duration: 0.7, delay: i * 0.08, ease: EASE },
   }),
 };
 
@@ -31,7 +33,7 @@ export function Reveal({
       variants={variants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: true, margin: "-60px" }}
     >
       {children}
     </MotionTag>
@@ -41,28 +43,34 @@ export function Reveal({
 export function SectionHeading({
   eyebrow,
   title,
-  subtitle,
+  intro,
+  align = "left",
 }: {
   eyebrow: string;
   title: React.ReactNode;
-  subtitle?: string;
+  intro?: string;
+  align?: "left" | "center";
 }) {
   return (
-    <div className="mx-auto mb-14 max-w-2xl text-center">
+    <div
+      className={
+        align === "center"
+          ? "mx-auto mb-16 max-w-2xl text-center"
+          : "mb-16 max-w-2xl"
+      }
+    >
       <Reveal>
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-cyan-300/90">
+        <span className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
           {eyebrow}
         </span>
       </Reveal>
       <Reveal delayIndex={1}>
-        <h2 className="mt-5 font-[family-name:var(--font-heading)] text-4xl font-bold tracking-tight text-white sm:text-5xl">
-          {title}
-        </h2>
+        <h2 className="text-display mt-4 text-foreground">{title}</h2>
       </Reveal>
-      {subtitle && (
+      {intro && (
         <Reveal delayIndex={2}>
-          <p className="mt-4 text-base leading-relaxed text-white/60 sm:text-lg">
-            {subtitle}
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            {intro}
           </p>
         </Reveal>
       )}
